@@ -44,9 +44,8 @@
 <section id="talk"><div class="wrap">
   <h2>Describe your migration</h2>
   <p>We are just starting and are looking for our first teams. Please do not include passwords or customer data.</p>
-  <form id="lead" class="panel" name="lead" method="POST" data-netlify="true" netlify-honeypot="bot-field">
-    <input type="hidden" name="form-name" value="lead">
-    <p hidden><label>Leave this empty<input name="bot-field"></label></p>
+  <form id="lead" class="panel" method="POST" action="https://formspree.io/f/xvkrlybn">
+    <p hidden><label>Leave this empty<input name="_gotcha" tabindex="-1" autocomplete="off"></label></p>
     <label>Work email<input name="email" type="email" required maxlength="200"></label>
     <div class="two">
       <label>Moving from<select name="source"><option>SQL Server</option><option>MySQL</option><option>PostgreSQL</option><option>Other</option></select></label>
@@ -59,7 +58,7 @@
 </div></section>
 </main>
 
-<footer><div class="wrap">Paritylane is an early-stage project. No customer results are claimed on this page. We use your email only to reply to you.</div></footer>
+<footer><div class="wrap">Paritylane is an early-stage project. No customer results are claimed on this page. Form messages are processed by Formspree. We use your email only to reply to you.</div></footer>
 <script src="compare.js"></script>
 <script src="app.js"></script>
 </body>

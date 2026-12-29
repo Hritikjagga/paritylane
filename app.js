@@ -49,22 +49,15 @@ $('run').onclick = async () => {
   } catch (e) { fail(e); }
 };
 
-// GitHub Pages serves files only and cannot receive a form, so do not offer one there.
-if (location.hostname.endsWith('.github.io')) {
-  $('talk').hidden = true;
-  document.querySelectorAll('a[href="#talk"]').forEach(a => a.remove());
-}
-
 $('lead').onsubmit = async e => {
   e.preventDefault();
   const form = e.target, out = $('sent'), button = form.querySelector('button');
   button.disabled = true;
   try {
-    // URL-encoded to "/" is what Netlify Forms accepts; server.js accepts the same locally.
-    const res = await fetch('/', {
+    const res = await fetch(form.action, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-      body: new URLSearchParams(new FormData(form)).toString()
+      headers: { Accept: 'application/json' },
+      body: new FormData(form)
     });
     if (!res.ok) throw new Error('the server answered ' + res.status + '. Please try again.');
     form.reset();
