@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paritylane: data migrations with proof that nothing changed</title>
+<meta name="description" content="Fixed-price data warehouse migrations for small data teams, checked row by row. Try the free CSV comparison.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero"><div class="wrap">
+  <nav><a class="brand" href="/">Paritylane</a><span><a href="#check">Free check</a><a href="#how">How it works</a><a href="#talk">Talk to us</a></span></nav>
+  <h1>Move your data warehouse. <em>Prove nothing changed.</em></h1>
+  <p>Migrations for small data teams moving off SQL Server, MySQL or PostgreSQL to Snowflake or BigQuery. One agreed price, and a row-level comparison before you switch.</p>
+  <a class="btn" href="#check">Compare two files</a><a class="btn ghost" href="#talk">Describe your migration</a>
+</div></header>
+
+<main>
+<section id="check"><div class="wrap">
+  <h2>Free migration check</h2>
+  <p>Export the same table from your old and new system as CSV. The comparison runs in your browser, so the files are not uploaded.</p>
+  <div class="panel">
+    <div class="two">
+      <label>Old system CSV<input type="file" id="old" accept=".csv,text/csv"></label>
+      <label>New system CSV<input type="file" id="new" accept=".csv,text/csv"></label>
+    </div>
+    <label>ID column<input id="key" value="id"></label>
+    <button id="run">Compare</button> <button id="sample" class="plain">Try with sample data</button>
+    <p class="note">Values are compared as exact text, so 10 and 10.00 count as different. Up to 5 MB per file.</p>
+    <div id="result" aria-live="polite"></div>
+  </div>
+</div></section>
+
+<section id="how" class="alt"><div class="wrap">
+  <h2>How a migration would work</h2>
+  <div class="grid">
+    <div class="card"><b>1. Scope</b><p>You send a list of tables, jobs and reports. No data needed at this step.</p></div>
+    <div class="card"><b>2. Price</b><p>We agree one price and a date in writing before work starts.</p></div>
+    <div class="card"><b>3. Move</b><p>We translate the SQL and pipelines and deliver them to your own repository.</p></div>
+    <div class="card"><b>4. Prove</b><p>Old and new results are compared row by row. You sign off before the switch.</p></div>
+  </div>
+</div></section>
+
+<section id="talk"><div class="wrap">
+  <h2>Describe your migration</h2>
+  <p>We are just starting and are looking for our first teams. Please do not include passwords or customer data.</p>
+  <form id="lead" class="panel" name="lead" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+    <input type="hidden" name="form-name" value="lead">
+    <p hidden><label>Leave this empty<input name="bot-field"></label></p>
+    <label>Work email<input name="email" type="email" required maxlength="200"></label>
+    <div class="two">
+      <label>Moving from<select name="source"><option>SQL Server</option><option>MySQL</option><option>PostgreSQL</option><option>Other</option></select></label>
+      <label>Moving to<select name="target"><option>Snowflake</option><option>BigQuery</option><option>Not decided</option><option>Other</option></select></label>
+    </div>
+    <label>What is slowing you down?<textarea name="problem" rows="4" required maxlength="2000"></textarea></label>
+    <button>Send</button>
+    <p id="sent" role="status"></p>
+  </form>
+</div></section>
+</main>
+
+<footer><div class="wrap">Paritylane is an early-stage project. No customer results are claimed on this page. We use your email only to reply to you.</div></footer>
+<script src="compare.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
